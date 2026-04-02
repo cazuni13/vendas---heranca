@@ -20,7 +20,7 @@ public class Eletronico extends Produto implements Promocional {
 
     @Override
     public void exibirInfo() {
-        System.out.println("classes.Eletronico: " + getNome() +
+        System.out.println("Eletronico: " + getNome() +
                 "| Marca:" + getMarca() +
                 "| Preço:" + getPreco());;
     }
