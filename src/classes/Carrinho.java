@@ -17,14 +17,6 @@ public class Carrinho {
         System.out.println("Produto adicionado!");
     }
 
-    public void removerProduto(Produto p){
-        if(itens.remove(p)){
-            System.out.println("Produto removido!");
-        }else{
-            System.out.println("Produto nao encontrado");
-        }
-    }
-
     public double calcularTotal(){
         double total = 0.0;
         for(Produto p : itens){
@@ -51,6 +43,24 @@ public class Carrinho {
                 Promocional promo = (Promocional) p;
                 promo.aplicarDesconto(porcentagem);
             }
+        }
+    }
+    public void removerProdutoPorNome(String nome){
+        Produto produtoParaRemover = null;
+        // Percorre a lista procurando um produto com o mesmo nome
+        for(Produto p : itens){
+            if(p.getNome().equalsIgnoreCase(nome)){
+                produtoParaRemover = p;
+                break; // Achou o produto, para a busca
+            }
+        }
+
+        // Se encontrou, remove da lista
+        if(produtoParaRemover != null){
+            itens.remove(produtoParaRemover);
+            System.out.println("Produto removido com sucesso!");
+        } else {
+            System.out.println("Produto não encontrado no carrinho.");
         }
     }
 }

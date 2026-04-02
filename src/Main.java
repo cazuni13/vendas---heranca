@@ -51,10 +51,9 @@ void main() {
                 break;
 
             case 2:
-                System.out.print("Nome do produto para tentar remover: ");
+                System.out.print("Nome do produto para remover: ");
                 String nomeRemover = sc.nextLine();
-                // Cria um objeto temporário para passar ao método (Lembrete: requer método equals() na classe Produto para funcionar)
-                carrinho.removerProduto(new Livro(nomeRemover, 0, ""));
+                carrinho.removerProdutoPorNome(nomeRemover);
                 break;
 
             case 3:
